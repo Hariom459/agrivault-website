@@ -6,7 +6,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 
-const RELEASES_FALLBACK = 'https://github.com/Hariom459/agrivault/releases/latest';
+const RELEASE_DOWNLOAD_BASE = 'https://github.com/Hariom459/agrivault/releases/download/v1.1.0';
 const IOS_DOCS_URL = 'https://github.com/Hariom459/agrivault/blob/main/docs/DEPLOYMENT.md';
 
 const FEATURED_BUILD = {
@@ -122,7 +122,9 @@ export default function ApkGatePassHub({ t, lang }) {
         ];
 
   const featCopy = FEATURED_BUILD[lang] || FEATURED_BUILD.en;
-  const featHref = localApksAvailable ? FEATURED_BUILD.file : RELEASES_FALLBACK;
+  const featHref = localApksAvailable
+    ? FEATURED_BUILD.file
+    : `${RELEASE_DOWNLOAD_BASE}/${FEATURED_BUILD.filename}`;
 
   return (
     <section id="download" className="folio-band tinted-sheet">
@@ -152,18 +154,12 @@ export default function ApkGatePassHub({ t, lang }) {
 
           <a
             href={featHref}
-            download={localApksAvailable ? FEATURED_BUILD.filename : undefined}
-            target={localApksAvailable ? undefined : '_blank'}
-            rel={localApksAvailable ? undefined : 'noreferrer'}
+            download={FEATURED_BUILD.filename}
             className="stamp-btn amber"
             style={{ width: '100%', padding: '14px 18px' }}
           >
-            {localApksAvailable ? <Download size={18} /> : <ExternalLink size={18} />}
-            {localApksAvailable
-              ? featCopy.cta
-              : lang === 'hi'
-                ? 'GitHub Releases से डाउनलोड करें'
-                : 'Open GitHub Releases'}
+            <Download size={18} />
+            {featCopy.cta}
           </a>
         </div>
 
@@ -171,7 +167,9 @@ export default function ApkGatePassHub({ t, lang }) {
         <div className="manifest-table">
           {OTHER_BUILDS.map((build) => {
             const copy = build[lang] || build.en;
-            const href = localApksAvailable ? build.file : RELEASES_FALLBACK;
+            const href = localApksAvailable
+              ? build.file
+              : `${RELEASE_DOWNLOAD_BASE}/${build.filename}`;
             return (
               <div className="manifest-row" key={build.id}>
                 <div>
@@ -194,13 +192,11 @@ export default function ApkGatePassHub({ t, lang }) {
 
                 <a
                   href={href}
-                  download={localApksAvailable ? build.filename : undefined}
-                  target={localApksAvailable ? undefined : '_blank'}
-                  rel={localApksAvailable ? undefined : 'noreferrer'}
+                  download={build.filename}
                   className="stamp-btn sm"
                   style={{ width: '100%' }}
                 >
-                  {localApksAvailable ? <Download size={15} /> : <ExternalLink size={15} />}
+                  <Download size={15} />
                   {copy.cta}
                 </a>
               </div>
