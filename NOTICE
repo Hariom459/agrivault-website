@@ -1,0 +1,12 @@
+AgriVault Showcase Website (`agrivault-website`)
+Copyright 2026 Hariom Pareek (GitHub: Hariom459)
+
+This repository contains the standalone React + Vite showcase, real device
+walkthrough video, interactive Mandi Tally simulator, APK download hub, and
+browser-local evaluation notebook for AgriVault (https://github.com/Hariom459/agrivault).
+
+ATTRIBUTION REQUIREMENT (Apache License, Version 2.0, Section 4(d)):
+If you use, fork, publish, redistribute, or build derivative works from this
+repository, you MUST retain this NOTICE file and credit the original author:
+  "AgriVault Showcase by Hariom Pareek (https://github.com/Hariom459)"
+alongside prominent notices stating any files you modified.
